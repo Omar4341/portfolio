@@ -1,0 +1,42 @@
+/* Animated margin PCB traces, signal packets & floating symbols isolated onto their own GPU compositor layers. */
+body{isolation:isolate}
+.ambience,.bloom{position:fixed;inset:0;pointer-events:none;user-select:none;z-index:-1;overflow:hidden;transform:translateZ(0)}
+.ambience{background:linear-gradient(125deg,#0d172f 0%,#080d1a 44%,#080d1a 60%,#12132b 98%)}
+.bloom{position:absolute;background:
+ radial-gradient(ellipse 22% 59% at -5% 47%,#195bfe50,transparent 95%),
+ radial-gradient(ellipse 22% 52% at 104% 41%,#7246ff44,transparent 96%),
+ radial-gradient(ellipse 28% 44% at 75% 50%,#355bce22,transparent 98%),
+ radial-gradient(ellipse 43% 22% at 56% -10%,#5080ff22,transparent 95%),
+ radial-gradient(ellipse 22% 24% at 3% 107%,#316bfd20,transparent 96%)}
+
+html[data-theme='light'] .ambience{
+  background:linear-gradient(135deg,#e4eaf5 0%,#e8edf6 48%,#eaeff8 72%,#e2e8f4 100%);
+}
+html[data-theme='light'] .bloom{
+  background:
+   radial-gradient(ellipse 28% 54% at -5% 42%,rgba(33,71,214,.11),transparent 92%),
+   radial-gradient(ellipse 24% 48% at 104% 38%,rgba(99,102,241,.1),transparent 92%);
+}
+
+.traces{width:clamp(166px,20vw,320px);height:100%;position:absolute;top:0;opacity:.62;contain:strict;transform:translateZ(0)}
+html[data-theme='light'] .traces{opacity:.42;filter:brightness(.54) saturate(1.4)}
+.traces svg{position:absolute;width:auto;height:100%;max-width:none;overflow:visible}
+.traces-left{left:0;mask-image:linear-gradient(90deg,#000 1%,#000 12%,#0005 30%,transparent 67%)}
+.traces-left svg{left:0}
+.traces-right{right:0;mask-image:linear-gradient(270deg,#000 1%,#000 13%,#0006 34%,transparent 77%)}
+.traces-right svg{right:0}
+
+.symbol{animation:drift 10s ease-in-out infinite;transform-box:fill-box;transform-origin:center;opacity:.88;will-change:transform}
+.symbol-shield{animation-delay:-6s}.symbol-lock{animation-delay:-3s}.symbol-terminal{animation-delay:-1.5s}
+.packet{offset-rotate:0deg;animation:transmit 9s linear infinite;opacity:0;will-change:offset-distance,opacity}
+.packet-a{offset-path:path('M-20 130h65l20 20v33l-24 24v71L0 319');animation-delay:-4.3s}
+.packet-b{offset-path:path('M-1 709h26l29 29v29l39 39h52l32 32h42');animation-delay:-3s;animation-duration:11s}
+.packet-c{offset-path:path('M270 269h-37l-23 23v39l-40 40H53');animation-delay:-2.4s}
+.packet-d{offset-path:path('M274 695h-25l-14 14v30l-39 39v51l-31 31H98');animation-delay:-5s;animation-duration:12s}
+
+@keyframes transmit{0%,65%,100%{opacity:0}0%{offset-distance:0%}10%,48%{opacity:1}70%,100%{offset-distance:100%}}
+@keyframes drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:5deg}}
+html.paused *{animation-play-state:paused!important}
+
+@media(max-width:950px){.traces{opacity:.38;width:17.5vw}.traces svg{height:85%;top:6%}}
+@media(max-width:650px){.traces{opacity:.3;width:17vw}.traces svg{height:70%;top:1%;mask-image:linear-gradient(180deg,transparent,#000 8%,#000 80%,transparent 99%)}.traces-left{mask-image:linear-gradient(90deg,#000,transparent 95%)}.traces-right{mask-image:linear-gradient(270deg,#000,transparent 95%)}}

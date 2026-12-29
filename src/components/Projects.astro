@@ -1,0 +1,76 @@
+---
+import { projects } from '../data/profile'
+import Icon from './Icon.astro'
+---
+<section class="section frame projects" id="projects" aria-labelledby="work-heading">
+  <div class="section-head" data-reveal>
+    <h2 id="work-heading">Selected work<span>.</span></h2>
+    <p class="section-sub">Web, mobile and desktop software built for real workflows—from medical reference to academic testing and retail operations.</p>
+  </div>
+
+  <div class="bento-work">
+    {projects.map((project, index) => (
+      <article data-reveal class:list={['project', { 'project-featured': project.featured }]} style={`--stagger:${index}`}>
+        <div class:list={['project-preview', project.slug]}>
+          {project.slug === 'dawai' ? (
+            <div class="showcase-frame" aria-hidden="true">
+              <img src={`/work/${project.slug}.webp`} alt="" loading="lazy" decoding="async" />
+            </div>
+          ) : (
+            <div class="window" aria-hidden="true">
+              <span class="window-bar"><i></i><i></i><i></i></span>
+              <img src={`/work/${project.slug}.webp`} alt="" loading="lazy" decoding="async" />
+            </div>
+          )}
+        </div>
+
+        <div class="project-body">
+          <div class="project-kicker">
+            <span>{project.category}</span>
+            <i aria-hidden="true"></i>
+            <span>{project.team}</span>
+          </div>
+          <div class="work-head">
+            <h3>
+              <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer" data-project={project.slug}>
+                {project.name}
+              </a>
+            </h3>
+            <span class="work-arrow"><Icon name="arrowUpRight" size={19} /></span>
+          </div>
+          <p>{project.featured ? project.detail : project.summary}</p>
+          <ul class="project-tags" role="list">
+            {project.stack.map(tag => <li>{tag}</li>)}
+          </ul>
+        </div>
+
+        <dialog class="project-dialog" id={`project-${project.slug}`} aria-labelledby={`title-${project.slug}`}>
+          <div class="dialog-bar">
+            <h3 id={`title-${project.slug}`}>{project.name}</h3>
+            <button type="button" class="icon-button close-dialog" aria-label="Close" autofocus><Icon name="close" size={19} /></button>
+          </div>
+          <div class="dialog-scroll">
+            <div class="gallery" dir="ltr">
+              {project.images.map((img, i) => <figure hidden={i !== 0}>
+                <img data-src={`/work/${img.id}.webp`} alt={img.alt} />
+              </figure>)}
+            </div>
+            <div class="gallery-caption">
+              <span aria-live="polite">{project.images[0].alt}</span>
+              {project.images.length > 1 && <div class="gallery-actions">
+                <button class="icon-button" type="button" aria-label="Previous image" data-step="-1"><Icon name="arrowLeft" size={17}/></button>
+                <button class="icon-button" type="button" aria-label="Next image" data-step="1"><Icon name="arrowRight" size={17}/></button>
+              </div>}
+            </div>
+            <div class="dialog-details">
+              <p>{project.detail}</p>
+              <a class="button primary" href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.slug === 'coffee' ? 'View source on GitHub' : 'Visit live platform'} <Icon name="arrowUpRight" size={17} />
+              </a>
+            </div>
+          </div>
+        </dialog>
+      </article>
+    ))}
+  </div>
+</section>

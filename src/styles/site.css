@@ -1,0 +1,300 @@
+@font-face{font-family:Inter;src:url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Plex;src:url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --bg:#080d1a;
+  --bg-elev:#0d1427;
+  --panel:#101930;
+  --panel-alt:#131f3b;
+  --panel-hover:#162444;
+  --card-well:#16213d;
+  --glass:rgba(16,25,48,.72);
+  --pill-active:rgba(91,150,255,.16);
+  --ink:#f4f7ff;
+  --body:#b9c4de;
+  --muted:#8595b7;
+  --blue:#6f9cff;
+  --cyan:#38bdf8;
+  --emerald:#34d399;
+  --solid:#2c58ee;
+  --solid-hover:#2048d6;
+  --line:rgba(148,176,255,.13);
+  --line-strong:rgba(115,158,255,.32);
+  --tint:rgba(91,142,255,.09);
+  --field:rgba(10,16,32,.75);
+  --edge:rgba(148,176,255,.2);
+  --invalid:#fb7185;
+  --header-bg:rgba(8,13,26,.82);
+  --menu-bg:#101930;
+  --shadow-card:0 20px 44px -20px rgba(1,4,14,.75);
+  --gallery-bg:#080e1d;
+  color-scheme:dark;
+
+  --sans:Inter,Arial,sans-serif;
+  --display:Manrope,Inter,sans-serif;
+  --mono:Plex,monospace;
+  --header:84px;
+  --frame:min(86%,1240px);
+  --fast:160ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.6 var(--sans);
+  scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Soft Architectural Slate Light Mode — easy on the eyes, never stark #fff */
+html[data-theme='light']{
+  --bg:#e8edf6;
+  --bg-elev:#edf1f9;
+  --panel:#f3f6fc;
+  --panel-alt:#eef3fb;
+  --panel-hover:#f7f9fe;
+  --card-well:#dce3f0;
+  --glass:rgba(243,246,252,.78);
+  --pill-active:rgba(33,71,214,.11);
+  --ink:#0b1326;
+  --body:#2d3b55;
+  --muted:#536382;
+  --blue:#2147d6;
+  --cyan:#0284c7;
+  --emerald:#059669;
+  --solid:#2147d6;
+  --solid-hover:#1838b5;
+  --line:rgba(15,27,58,.1);
+  --line-strong:rgba(33,71,214,.28);
+  --tint:rgba(33,71,214,.07);
+  --field:#eaf0f9;
+  --edge:rgba(15,27,58,.16);
+  --invalid:#e11d48;
+  --header-bg:rgba(232,237,246,.84);
+  --menu-bg:#f2f5fc;
+  --shadow-card:0 16px 36px -16px rgba(15,27,58,.1);
+  --gallery-bg:#dfe6f3;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ul,figure,figcaption,button{margin:0;padding:0}
+img,svg,canvas{display:block;max-width:100%;flex-shrink:0}
+img{height:auto}
+a,button{color:inherit;font:inherit;text-decoration:none;border:0;cursor:pointer}
+button{background:none}
+button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{color:#fff;background:var(--solid)}
+section,footer,main{scroll-margin-top:calc(var(--header) - 1px)}
+:where(a,button,input,textarea){scroll-margin-block:calc(var(--header) + 14px) 22px}
+svg{pointer-events:none}
+.frame{width:var(--frame);margin-inline:auto}
+
+.skip{position:fixed;z-index:20;top:10px;inset-inline-start:12px;border-radius:8px;padding:10px 18px;background:var(--panel);border:1px solid var(--line-strong);transform:translateY(-160%)}
+.skip:focus{transform:none}
+
+/* Header: Refined Shield+Keyhole OM Brand + Floating Capsule Navigation */
+.header{position:sticky;top:0;z-index:12;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.masthead,.navigation,.utilities,.talk{display:flex;align-items:center}
+.masthead{height:calc(var(--header) - 1px);justify-content:space-between;position:relative}
+
+.logo{display:inline-flex;align-items:center;gap:11px;color:var(--ink);transition:transform .26s var(--ease)}
+.logo-emblem{width:38px;height:38px;transition:transform .3s var(--ease)}
+.logo-wordmark{font:700 15.5px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.logo:hover .logo-emblem{transform:scale(1.06)}
+
+.navigation{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  gap:4px;
+  padding:5px;
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+}
+.navigation a{
+  font-weight:560;
+  font-size:13.8px;
+  letter-spacing:-.015em;
+  padding:7px 16px;
+  border-radius:999px;
+  color:var(--muted);
+  transition:color var(--fast),background-color var(--fast);
+}
+.navigation a:hover{color:var(--ink)}
+.navigation a[aria-current]{
+  color:var(--ink);
+  background:var(--pill-active);
+}
+
+.utilities{gap:10px}
+
+.theme-toggle{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--body);position:relative;overflow:hidden;transition:border-color .2s,color .2s,transform .22s var(--ease)}
+.theme-toggle:hover{border-color:var(--line-strong);color:var(--blue);transform:translateY(-1px)}
+.theme-toggle svg{grid-area:1/1;transition:transform .34s var(--ease),opacity .22s ease}
+html[data-theme='dark'] .theme-toggle .icon-moon{opacity:0;transform:rotate(-75deg) scale(.5)}
+html[data-theme='dark'] .theme-toggle .icon-sun{opacity:1;transform:rotate(0) scale(1)}
+html[data-theme='light'] .theme-toggle .icon-sun{opacity:0;transform:rotate(75deg) scale(.5)}
+html[data-theme='light'] .theme-toggle .icon-moon{opacity:1;transform:rotate(0) scale(1)}
+
+.talk{gap:8px;background:var(--ink);color:var(--bg);border-radius:999px;font-weight:620;font-size:13.5px;letter-spacing:-.015em;line-height:1.4;padding:10px 18px 10px 20px;transition:background .2s,color .2s,transform .22s var(--ease)}
+.talk:hover{color:#fff;background:var(--solid);transform:translateY(-1.5px)}
+.talk svg,.button svg,.inline-link svg,.work-arrow svg,.scroll-link svg{transition:transform .28s var(--ease)}
+.talk:hover svg,.inline-link:hover svg,.button[href^=http]:hover svg{transform:translate(2px,-2px)}
+.menu-toggle{display:none}
+
+/* Hero Section — Editorial Hierarchy & Grounded Sculptural Monolith */
+.home{display:flex;min-height:calc(min(100svh,960px) - var(--header));flex-direction:column;justify-content:center}
+.intro{display:grid;grid-template-columns:54% 41%;justify-content:space-between;align-items:center;padding-block:clamp(40px,6vh,88px);position:relative}
+.intro-text{z-index:1;position:relative}
+
+.kicker{
+  font:500 12.5px/1.4 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.05em;font-weight:760}
+h1{font-size:clamp(54px,5.9vw,90px);line-height:1.04;letter-spacing:-.054em;font-weight:780;margin-inline-start:-.035em;white-space:nowrap}
+h1 span,h2 span{color:var(--blue)}
+.role{color:var(--blue);font-weight:620;font-size:clamp(18px,1.58vw,25px);letter-spacing:-.025em;line-height:1.35;margin-top:16px}
+.tagline{max-width:31em;font-size:clamp(16px,1.2vw,18.5px);letter-spacing:-.012em;line-height:1.72;color:var(--body);margin-top:18px;text-wrap:pretty}
+
+.actions,.button,.scroll-link{display:flex;align-items:center}
+.actions{gap:12px;margin-top:34px;flex-wrap:wrap}
+.button{height:50px;border-radius:12px;padding:0 22px;font-size:14.5px;font-weight:620;letter-spacing:-.015em;justify-content:center;gap:10px;border:1px solid transparent;transition:color .2s,background .2s,border-color .2s,transform .22s var(--ease);width:fit-content;white-space:nowrap}
+.primary{color:#fff;background:var(--solid)}
+.primary:hover{background:var(--solid-hover);transform:translateY(-2px)}
+.primary[href^='#']:hover svg{transform:translateY(2.5px)}
+.secondary{border-color:var(--edge);gap:10px;background:var(--panel);color:var(--ink)}
+.secondary:hover{background:var(--panel-hover);border-color:var(--line-strong);transform:translateY(-2px)}
+
+/* Clean Editorial Links Strip (replaces cluttered multi-row icon boxes) */
+.hero-ledger{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 18px;
+  margin-top:36px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  max-width:33em;
+}
+.hero-ledger a{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding-block:4px;
+  font-size:13.5px;
+  font-weight:550;
+  color:var(--muted);
+  transition:color var(--fast),transform .22s var(--ease);
+}
+.hero-ledger a:hover{
+  color:var(--ink);
+  transform:translateY(-1px);
+}
+.hero-ledger li:nth-child(4) svg{width:19px;height:19px}
+
+/* Grounded Architectural Portrait Monolith (Zero wobble, museum framing) */
+.portrait-monolith{
+  width:100%;
+  max-width:460px;
+  justify-self:end;
+  border-radius:24px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+  position:relative;
+  user-select:none;
+  animation:develop .8s var(--ease) backwards;
+}
+.portrait-monolith::before{
+  content:'';
+  position:absolute;
+  top:0;
+  inset-inline:20%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--line-strong),transparent);
+  z-index:2;
+}
+.portrait-stage{
+  position:relative;
+  aspect-ratio:1.04;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 44%,rgba(59,112,248,.16),transparent 68%);
+}
+.portrait-aura{
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle,var(--line-strong) .75px,transparent 1px);
+  background-size:20px 20px;
+  mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 78%);
+  opacity:.55;
+}
+.portrait-stage img,.portrait-stage canvas{
+  position:absolute;
+  inset:4% 4% 0;
+  width:92%;
+  height:96%;
+  object-fit:contain;
+  object-position:bottom center;
+}
+.portrait-stage canvas{clip-path:inset(0 0 100%);transition:clip-path .55s var(--ease)}
+.portrait-stage img{clip-path:inset(0);transition:clip-path .55s var(--ease)}
+.portrait-monolith.is-ascii img{clip-path:inset(100% 0 0)}
+.portrait-monolith.is-ascii canvas{clip-path:inset(0)}
+
+.corner-tick{position:absolute;width:9px;height:9px;border-color:var(--line-strong);border-style:solid;pointer-events:none;opacity:.75}
+.ct-tl{top:14px;left:14px;border-width:1.5px 0 0 1.5px}
+.ct-tr{top:14px;right:14px;border-width:1.5px 1.5px 0 0}
+.ct-bl{bottom:14px;left:14px;border-width:0 0 1.5px 1.5px}
+.ct-br{bottom:14px;right:14px;border-width:0 1.5px 1.5px 0}
+
+.portrait-bezel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 18px;
+  background:var(--bg-elev);
+  border-top:1px solid var(--line);
+  font:500 12px/1 var(--mono);
+  color:var(--muted);
+}
+.bezel-meta{display:inline-flex;align-items:center;gap:8px}
+.bezel-meta i{width:1px;height:11px;background:var(--edge)}
+.bezel-meta:not(:has(time[datetime])) i{display:none}
+.bezel-meta time{color:var(--blue)}
+
+.ascii-switch{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:500 11px/1 var(--mono);
+  letter-spacing:.03em;
+  color:var(--muted);
+  padding:4px 0;
+  transition:color .2s;
+}
+.ascii-switch:hover,.ascii-switch[aria-pressed=true]{color:var(--ink)}
+.ascii-switch i{width:26px;height:15px;background:var(--edge);border-radius:20px;padding:2.5px;transition:background .2s}
+.ascii-switch i::after{content:'';display:block;background:#fff;width:10px;height:10px;border-radius:50%;transition:transform .26s var(--ease)}
+.ascii-switch[aria-pressed=true] i{background:var(--solid)}
+.ascii-switch[aria-pressed=true] i::after{transform:translateX(11px)}
+
+.footer-bar{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px;font-size:13px;font-weight:500}
+.scroll-link{gap:8px;transition:color .2s;min-height:40px}
+.scroll-link:hover{color:var(--blue)}
+
+@keyframes enter{from{transform:translate3d(0,16px,0);opacity:0}to{transform:none;opacity:1}}
+@keyframes develop{from{transform:scale(.975);opacity:0}to{transform:none;opacity:1}}
+.intro-enter{animation:enter .65s var(--ease) backwards}
+.intro-enter:nth-child(2){animation-delay:45ms}.intro-enter:nth-child(3){animation-delay:90ms}.intro-enter:nth-child(4){animation-delay:135ms}.intro-enter:nth-child(5){animation-delay:180ms}.intro-enter:nth-child(6){animation-delay:225ms}

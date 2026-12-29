@@ -1,0 +1,13 @@
+---
+import { profiles } from '../data/profile'
+---
+<ul class="socials" aria-label="My profiles and direct contact" role="list">
+  {profiles.map(({ title, path, href }) => (
+    <li>
+      <a href={href} target="_blank" rel="noopener noreferrer" aria-label={title} title={title} dir="ltr" lang="en">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} fill-rule="evenodd" /></svg>
+        <span>{title}</span>
+      </a>
+    </li>
+  ))}
+</ul>

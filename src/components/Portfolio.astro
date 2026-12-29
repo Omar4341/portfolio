@@ -1,0 +1,241 @@
+---
+import Icon from './Icon.astro'
+import Contact from './Contact.astro'
+import Backdrop from './Backdrop.astro'
+import Portrait from './Portrait.astro'
+import Projects from './Projects.astro'
+import Certificates from './Certificates.astro'
+import { email, phone, resumePath, profiles, focusAreas, milestones } from '../data/profile'
+import '../styles/site.css'
+import '../styles/backdrop.css'
+import '../styles/sections.css'
+import '../styles/responsive.css'
+import '../styles/contact.css'
+import sans from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+
+const name = 'Omar Mostafa'
+const role = 'Cybersecurity & Web Application Developer'
+const tagline = 'Studying how web systems break through penetration testing labs and CTFs—and applying that discipline to engineer resilient React and desktop software.'
+const sections = [
+  ['home', 'Overview'],
+  ['about', 'Capabilities'],
+  ['projects', 'Selected Work'],
+  ['certificates', 'Credentials'],
+]
+const title = `${name} — ${role}`
+const root = Astro.site
+const description = 'Omar Mostafa — Cybersecurity and web application portfolio from Aswan, Egypt. Penetration testing labs, CTF research, React applications and verified credentials.'
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080d1a" id="meta-theme-color" />
+    <meta name="author" content="Omar Mostafa" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" />
+    {root && <link rel="canonical" href={new URL(Astro.url.pathname, root)} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={root ? new URL('/art/share.jpg', root).href : '/art/share.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('om-theme')
+        const theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+        document.documentElement.dataset.theme = theme
+        const meta = document.getElementById('meta-theme-color')
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#e8edf6' : '#080d1a')
+      } catch {}
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Person', name,
+      email, telephone: phone, jobTitle: role,
+      sameAs: profiles.map(p => p.href),
+      knowsAbout: ['Cybersecurity', 'Penetration Testing', 'Web Security', 'Vulnerability Assessment', 'React.js', 'Linux', 'Networking'],
+      ...(root && { url: root.href, image: new URL('art/omar-portrait.webp', root).href }),
+    })} />
+  </head>
+  <body>
+    <Backdrop />
+    <a class="skip" href="#main">Skip to content</a>
+    <header id="header" class="header">
+      <div class="frame masthead">
+        <a class="logo" href="#home" aria-label="Omar Mostafa, home">
+          <svg class="logo-emblem" viewBox="0 0 240 240" width="38" height="38" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hdr-om-l" x1="22" y1="16" x2="120" y2="226" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#5b96ff"/>
+                <stop offset="1" stop-color="#366ff2"/>
+              </linearGradient>
+              <linearGradient id="hdr-om-r" x1="120" y1="16" x2="218" y2="226" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2c64f6"/>
+                <stop offset="1" stop-color="#1b47c9"/>
+              </linearGradient>
+              <mask id="hdr-shield-moat">
+                <rect width="240" height="240" fill="white"/>
+                <circle cx="78" cy="114" r="65.5" fill="black"/>
+                <path d="M123 164 V58 H144 L175 104 L218 36 V156 L196 172 V92 L175 125 L145 83 V152 L123 164 Z" fill="black" stroke="black" stroke-width="18" stroke-linejoin="round"/>
+              </mask>
+            </defs>
+            <g mask="url(#hdr-shield-moat)">
+              <path fill="url(#hdr-om-l)" d="M120 26 L76 44 L22 16 V156 L120 226 V26 Z"/>
+              <path fill="url(#hdr-om-r)" d="M120 26 L164 44 L218 16 V156 L120 226 V26 Z"/>
+              <path fill="#5b96ff" opacity=".32" d="M120 196 L180 152 V98 L194 86 V160 L120 214 Z"/>
+            </g>
+            <path fill="currentColor" fill-rule="evenodd" d="M78 58 A56 56 0 1 1 78 170 A56 56 0 1 1 78 58 Z M78 81 A33 33 0 1 0 78 147 A33 33 0 1 0 78 81 Z"/>
+            <circle cx="78" cy="103" r="11.5" fill="currentColor"/>
+            <path fill="currentColor" d="M72.2 109 H83.8 L89 134 H67 Z"/>
+            <path fill="currentColor" d="M123 164 V58 H144 L175 104 L218 36 V156 L196 172 V92 L175 125 L145 83 V152 L123 164 Z"/>
+          </svg>
+          <span class="logo-wordmark">Omar Mostafa</span>
+        </a>
+
+        <nav class="navigation" id="site-menu" aria-label="Main navigation">
+          {sections.map(([id, label], i) => <a href={`#${id}`} aria-current={i === 0 ? 'location' : undefined}>{label}</a>)}
+        </nav>
+
+        <div class="utilities">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch theme"
+          >
+            <Icon class="icon-sun" name="sun" size={18} weight={1.85} />
+            <Icon class="icon-moon" name="moon" size={17} weight={1.85} />
+          </button>
+          <a href="#contact" class="talk">Get in touch <Icon name="arrowUpRight" size={15} weight={2} /></a>
+          <button class="menu-toggle" hidden type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><Icon name="menu" /><Icon name="close" /></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="home" class="home frame" aria-labelledby="name">
+        <div class="intro">
+          <div class="intro-text">
+            <p class="kicker intro-enter">Information Technology · EELU Aswan</p>
+            <h1 id="name" class="intro-enter">{name}<span>.</span></h1>
+            <p class="role intro-enter">{role}</p>
+            <p class="tagline intro-enter">{tagline}</p>
+
+            <div class="actions intro-enter">
+              <a class="button primary" href="#projects">Selected work<Icon name="arrowDown" size={17} weight={2} /></a>
+              <a class="button secondary" href={resumePath} download="Omar-Mostafa-CV.pdf"><Icon name="download" size={17} />Download CV</a>
+            </div>
+
+            <ul class="hero-ledger intro-enter" aria-label="Profiles and direct contact" role="list">
+              {profiles.map(({ title: label, href, path }) => (
+                <li>
+                  <a href={href} target="_blank" rel="noopener noreferrer" dir="ltr" lang="en">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} fill-rule="evenodd" /></svg>
+                    <span>{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <Portrait />
+        </div>
+      </section>
+
+      <section id="about" class="section frame" aria-labelledby="about-heading">
+        <div class="about-top" data-reveal>
+          <div class="about-intro">
+            <h2 id="about-heading">Discipline &amp; capabilities<span>.</span></h2>
+            <p>Building my first web interfaces at EELU made me curious about everything happening beneath the browser—how sessions authenticate, how requests traverse a network, and where trust assumptions fail.</p>
+            <p>Today I split my time between offensive security labs on TryHackMe, CTF challenges and bug bounty research, while engineering responsive web and desktop products with React, Tailwind CSS and Electron.</p>
+          </div>
+
+          <div class="ledger-cards">
+            {milestones.map(m => (
+              <div class="ledger-item">
+                <div class="ledger-head">
+                  <span class="ledger-icon"><Icon name={m.icon} size={17} /></span>
+                  <strong>{m.role}</strong>
+                  <span class="ledger-period">{m.period}</span>
+                </div>
+                <p class="ledger-org">{m.org}</p>
+                <p class="ledger-detail">{m.detail}</p>
+                {m.link && (
+                  <a href={m.link.href} target="_blank" rel="noopener noreferrer" class="inline-link" dir="ltr">
+                    {m.link.label} <Icon name="arrowUpRight" size={13} />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Zero-Reflow 120FPS Interactive Capabilities Console (Hover OR Click, Zero Layout Shift) -->
+        <div class="console" data-console data-reveal style="--active:0">
+          <div class="console-rail" role="tablist" aria-label="Technical capabilities">
+            <div class="console-glider" aria-hidden="true"></div>
+            {focusAreas.map((f, i) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['console-tab', { 'is-active': i === 0 }]}
+                id={`cap-tab-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`cap-panel-${i}`}
+                tabindex={i === 0 ? 0 : -1}
+                data-tab-index={i}
+              >
+                <span class="tab-num">{f.index}</span>
+                <span class="tab-copy">
+                  <span class="tab-title">{f.name}</span>
+                  <span class="tab-sub">{f.subtitle}</span>
+                </span>
+                <span class="tab-icon"><Icon name={f.icon} size={19} /></span>
+              </button>
+            ))}
+          </div>
+
+          <div class="console-viewport">
+            {focusAreas.map((f, i) => (
+              <div
+                role="tabpanel"
+                id={`cap-panel-${i}`}
+                aria-labelledby={`cap-tab-${i}`}
+                class:list={['console-stage', { 'is-active': i === 0 }]}
+                data-stage-index={i}
+              >
+                <div class="stage-top">
+                  <span class="stage-badge"><Icon name={f.icon} size={17} /> {f.index} / 0{focusAreas.length}</span>
+                  <span class="stage-highlight">{f.highlight}</span>
+                </div>
+                <h3>{f.name}</h3>
+                <p>{f.copy}</p>
+                <div class="stage-divider" aria-hidden="true"></div>
+                <div class="stage-stack">
+                  <span class="stack-label">Core Stack &amp; Tooling</span>
+                  <ul class="tools" role="list">
+                    {f.tools.map(tool => <li dir="ltr" lang="en">{tool}</li>)}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Projects />
+      <Certificates />
+    </main>
+    <Contact />
+    <script>
+      import '../scripts/site'
+    </script>
+  </body>
+</html>

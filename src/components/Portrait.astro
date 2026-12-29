@@ -1,0 +1,41 @@
+<figure class="portrait-monolith" dir="ltr">
+  <div class="portrait-stage">
+    <div class="portrait-aura" aria-hidden="true"></div>
+    <img
+      id="portrait"
+      src="/art/omar-portrait.webp"
+      alt="Portrait of Omar Mostafa"
+      width="1400"
+      height="1400"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <canvas id="ascii" width="1400" height="1400" aria-hidden="true"></canvas>
+    <span class="corner-tick ct-tl" aria-hidden="true"></span>
+    <span class="corner-tick ct-tr" aria-hidden="true"></span>
+    <span class="corner-tick ct-bl" aria-hidden="true"></span>
+    <span class="corner-tick ct-br" aria-hidden="true"></span>
+  </div>
+  <figcaption class="portrait-bezel">
+    <span class="bezel-meta">
+      <span class="bezel-place">Aswan, EG</span>
+      <i aria-hidden="true"></i>
+      <time id="clock" dir="ltr"></time>
+    </span>
+    <button
+      class="ascii-switch"
+      type="button"
+      aria-label="Render portrait as ASCII matrix"
+      aria-pressed="false"
+      aria-controls="portrait ascii"
+      hidden
+    >
+      <span>ASCII Matrix</span>
+      <i aria-hidden="true"></i>
+    </button>
+  </figcaption>
+</figure>
+<script>
+  import '../scripts/portrait'
+</script>

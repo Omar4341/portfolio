@@ -1,0 +1,112 @@
+---
+import { siWhatsapp } from 'simple-icons'
+import Icon from './Icon.astro'
+import { email, phone, whatsapp, profiles } from '../data/profile'
+
+const topics = ['web security', 'penetration testing', 'a code review', 'a CTF team', 'an internship', 'a React web project', 'something else']
+const times = ['this week', 'next week', 'this month', 'when you’re free']
+const socialLinks = [profiles[1], profiles[0], profiles[2], profiles[3]]
+---
+<footer id="contact" class="contact" aria-labelledby="contact-heading">
+  <div class="frame">
+    <div class="contact-inner" data-reveal>
+      <h2 id="contact-heading">Get in touch<span>.</span></h2>
+      <div class="contact-layout">
+        <form class="contact-form" id="contact-form" action={`mailto:${email}`} method="post" enctype="text/plain" aria-label="Contact Omar" data-whatsapp={whatsapp}>
+          <div class="sentence">
+            <div>Hi Omar, I’m <span class="name-entry"><input id="sender-name" name="name" autocomplete="name" type="text" aria-label="Your name" maxlength="80" required pattern=".*\S.*" placeholder="your name" dir="auto" />.</span></div>
+            <div>I’d like to discuss <span class="choice"><select name="topic" aria-label="Topic">{topics.map(topic => <option>{topic}</option>)}</select><Icon name="chevron" size={22} weight={2} /></span>
+              <span class="last-choice"><span class="choice"><select name="time" aria-label="When to talk">{times.map(t => <option>{t}</option>)}</select><Icon name="chevron" size={22} weight={2} /></span>.</span>
+            </div>
+          </div>
+          <label class="message-label" for="sender-message">Project context or message <span>(optional)</span></label>
+          <textarea name="message" id="sender-message" rows="4" maxlength="1200" placeholder="Add details, links, or timeline..." dir="auto"></textarea>
+          <div class="form-actions">
+            <button type="submit" value="whatsapp" class="button primary" aria-describedby="draft-note">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path}/></svg>Continue on WhatsApp
+            </button>
+            <button type="submit" value="email" class="button secondary" aria-describedby="draft-note"><Icon name="mail" size={17}/>Open email draft</button>
+          </div>
+          <p id="draft-note">Opens a pre-filled draft in WhatsApp or your mail app so you can review before sending.</p>
+        </form>
+
+        <div class="contact-details">
+          <p>Interested in collaborating on a web product, security review or internship? Reach out directly through any channel below.</p>
+
+          <div class="direct-cards">
+            <a class="direct-card wa-card" href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <span class="direct-card-icon wa-icon">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path}/></svg>
+              </span>
+              <span class="direct-card-copy">
+                <span class="direct-card-label">WhatsApp &amp; Direct</span>
+                <strong dir="ltr">{phone}</strong>
+              </span>
+              <Icon name="arrowUpRight" size={17} />
+            </a>
+
+            <div class="direct-card mail-card">
+              <span class="direct-card-icon">
+                <Icon name="mail" size={18} />
+              </span>
+              <span class="direct-card-copy">
+                <span class="direct-card-label">Email</span>
+                <a class="email" href={`mailto:${email}`}>{email}</a>
+              </span>
+              <button type="button" class="copy-email" hidden aria-label="Copy email address" data-email={email} data-done="Copied" data-failed="Select to copy">
+                <Icon name="copy" size={16} /><Icon name="check" size={16} /><span role="status"></span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="direct-links" role="list" aria-label="Profiles">
+            {socialLinks.map(({ title, href, path }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={path} fill-rule="evenodd"/></svg>
+                  {title}
+                  <Icon name="arrowUpRight" size={14}/>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© {new Date().getFullYear()} Omar Mostafa · Aswan, Egypt</span>
+      <a class="scroll-link" href="#home">Back to top <Icon name="arrowUp" size={15} /></a>
+    </div>
+  </div>
+</footer>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!
+  const sender = form.querySelector<HTMLInputElement>('#sender-name')!
+  sender.addEventListener('input', () => sender.setCustomValidity(''))
+  sender.addEventListener('invalid', () => {
+    if (!sender.value.trim()) sender.setCustomValidity('Please enter your name.')
+  })
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    const fields = new FormData(form)
+    const name = sender.value.trim()
+    if (!name) { sender.setCustomValidity('Please enter your name.'); sender.reportValidity(); return }
+    const topic = fields.get('topic')
+    const when = fields.get('time')
+    const extra = String(fields.get('message') || '').trim()
+    const intro = `Hi Omar, I’m ${name}. I’d like to discuss ${topic} ${when}.`
+    const body = encodeURIComponent([intro, extra].filter(Boolean).join('\r\n\r\n'))
+    const draft = document.createElement('a')
+    if ((event.submitter as HTMLButtonElement | null)?.value === 'whatsapp') {
+      draft.href = `${form.dataset.whatsapp}?text=${body}`
+      draft.target = '_blank'
+      draft.rel = 'noopener noreferrer'
+    } else {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name} about ${topic}`)
+      draft.href = `${form.action}?subject=${subject}&body=${body}`
+    }
+    form.append(draft)
+    draft.click()
+    draft.remove()
+  })
+</script>
